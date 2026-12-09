@@ -1,33 +1,11 @@
 import { useState } from 'react'
 import BrandFilter from './components/BrandFilter'
+import CarImage from './components/CarImage'
+import CarModal from './components/CarModal'
 import { cars, type Car } from './cars'
+import { formatMileage, formatPrice } from './format'
 
-const formatPrice = (value: number) =>
-  new Intl.NumberFormat('ru-RU').format(value) + ' ₸'
-
-const formatMileage = (value: number) =>
-  new Intl.NumberFormat('ru-RU').format(value) + ' км'
-
-function CarImage({ color }: { color: string }) {
-  return (
-    <svg viewBox="0 0 200 110" role="img" aria-hidden="true" className="card__img">
-      <rect width="200" height="110" className="card__bg" />
-      <path
-        d="M22 74 L38 52 Q42 46 50 46 H122 Q130 46 136 52 L158 66 Q172 68 176 76 V82 H22 Z"
-        fill={color}
-        stroke="#000"
-        strokeOpacity="0.15"
-      />
-      <path d="M50 52 H84 V66 H42 Z M92 52 H122 L140 66 H92 Z" fill="#fff" opacity="0.55" />
-      <circle cx="54" cy="84" r="12" fill="#222" />
-      <circle cx="54" cy="84" r="5" fill="#999" />
-      <circle cx="146" cy="84" r="12" fill="#222" />
-      <circle cx="146" cy="84" r="5" fill="#999" />
-    </svg>
-  )
-}
-
-function CarCard({ car }: { car: Car }) {
+function CarCard({ car, onDetails }: { car: Car; onDetails: () => void }) {
   return (
     <article className="card">
       <div className="card__media">
@@ -55,7 +33,7 @@ function CarCard({ car }: { car: Car }) {
         </dl>
         <div className="card__footer">
           <span className="price">{formatPrice(car.price)}</span>
-          <button type="button" className="btn">
+          <button type="button" className="btn" onClick={onDetails}>
             Подробнее
           </button>
         </div>
@@ -75,6 +53,7 @@ const getInitialTheme = (): Theme =>
 export default function App() {
   const [brand, setBrand] = useState<string | null>(null)
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  const [selected, setSelected] = useState<Car | null>(null)
 
   const toggleTheme = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
@@ -108,10 +87,11 @@ export default function App() {
         <BrandFilter brands={brands} value={brand} onChange={setBrand} />
         <section className="grid">
           {visibleCars.map((car) => (
-            <CarCard key={car.id} car={car} />
+            <CarCard key={car.id} car={car} onDetails={() => setSelected(car)} />
           ))}
         </section>
       </main>
+      {selected && <CarModal car={selected} onClose={() => setSelected(null)} />}
     </>
   )
 }

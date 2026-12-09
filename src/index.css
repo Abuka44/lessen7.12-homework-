@@ -209,6 +209,54 @@ body {
   opacity: 0.85;
 }
 
+/* Модальное окно с деталями (на мобильном — почти на весь экран) */
+.modal {
+  width: calc(100% - 24px);
+  max-width: 520px;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow-y: auto;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.modal::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.modal__media {
+  position: relative;
+}
+
+.modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.modal__body {
+  padding: 14px 16px 16px;
+}
+
+.modal__desc {
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
 @media (min-width: 600px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
