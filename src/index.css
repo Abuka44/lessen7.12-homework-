@@ -53,6 +53,32 @@ body {
   color: var(--muted);
 }
 
+.filter {
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px 20px;
+  padding: 0 16px;
+  overflow-x: auto;
+}
+
+.chip {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip--active {
+  color: var(--accent-text);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 .grid {
   display: grid;
   grid-template-columns: 1fr;

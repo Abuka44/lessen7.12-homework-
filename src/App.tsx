@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import BrandFilter from './components/BrandFilter'
 import { cars, type Car } from './cars'
 
 const formatPrice = (value: number) =>
@@ -62,7 +64,12 @@ function CarCard({ car }: { car: Car }) {
   )
 }
 
+const brands = [...new Set(cars.map((car) => car.brand))]
+
 export default function App() {
+  const [brand, setBrand] = useState<string | null>(null)
+  const visibleCars = brand ? cars.filter((car) => car.brand === brand) : cars
+
   return (
     <>
       <header className="header">
@@ -70,9 +77,10 @@ export default function App() {
       </header>
       <main className="container">
         <h1 className="title">Автомобили в наличии</h1>
-        <p className="subtitle">{cars.length} автомобилей, готовых к выдаче</p>
+        <p className="subtitle">Найдено: {visibleCars.length} из {cars.length}</p>
+        <BrandFilter brands={brands} value={brand} onChange={setBrand} />
         <section className="grid">
-          {cars.map((car) => (
+          {visibleCars.map((car) => (
             <CarCard key={car.id} car={car} />
           ))}
         </section>
