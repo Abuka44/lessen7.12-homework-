@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
-import type { Car } from '../cars'
+import type { Car } from '../types'
 import { formatMileage, formatPrice } from '../format'
-import CarImage from './CarImage'
+import { CarImage } from './CarImage'
 
 type CarModalProps = {
   car: Car
@@ -9,7 +9,7 @@ type CarModalProps = {
 }
 
 // Нативный <dialog>: Esc, затемнение фона и фокус внутри окна работают из коробки
-export default function CarModal({ car, onClose }: CarModalProps) {
+export function CarModal({ car, onClose }: CarModalProps) {
   const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {

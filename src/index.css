@@ -105,6 +105,25 @@ body {
   border-color: var(--accent);
 }
 
+.section {
+  margin-top: 28px;
+}
+
+.section__title {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+}
+
+.empty {
+  margin: 0;
+  padding: 20px 16px;
+  color: var(--muted);
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+}
+
 .grid {
   display: grid;
   grid-template-columns: 1fr;

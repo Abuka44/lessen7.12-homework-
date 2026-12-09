@@ -1,16 +1,4 @@
-export type Car = {
-  id: number
-  brand: string
-  model: string
-  year: number
-  price: number
-  mileage: number
-  engine: string
-  transmission: string
-  color: string
-  description: string
-  badge?: string
-}
+import type { Car } from '../types'
 
 export const cars: Car[] = [
   {
@@ -26,6 +14,7 @@ export const cars: Car[] = [
     transmission: 'Автомат',
     color: '#c9ced6',
     badge: 'Хит',
+    isNew: true,
   },
   {
     id: 2,
@@ -80,5 +69,6 @@ export const cars: Car[] = [
     transmission: 'Автомат',
     color: '#e8e8e8',
     badge: 'Электро',
+    isNew: true,
   },
 ]

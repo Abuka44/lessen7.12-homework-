@@ -1,4 +1,4 @@
-export default function CarImage({ color }: { color: string }) {
+export function CarImage({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 200 110" role="img" aria-hidden="true" className="card__img">
       <rect width="200" height="110" className="card__bg" />

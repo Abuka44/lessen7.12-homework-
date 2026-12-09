@@ -4,7 +4,7 @@ type BrandFilterProps = {
   onChange: (brand: string | null) => void
 }
 
-export default function BrandFilter({ brands, value, onChange }: BrandFilterProps) {
+export function BrandFilter({ brands, value, onChange }: BrandFilterProps) {
   return (
     <div className="filter" role="group" aria-label="Фильтр по марке">
       <button
