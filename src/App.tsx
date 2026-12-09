@@ -66,14 +66,41 @@ function CarCard({ car }: { car: Car }) {
 
 const brands = [...new Set(cars.map((car) => car.brand))]
 
+type Theme = 'light' | 'dark'
+
+// Начальную тему выставляет скрипт в index.html (до отрисовки, без мерцания)
+const getInitialTheme = (): Theme =>
+  document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+
 export default function App() {
   const [brand, setBrand] = useState<string | null>(null)
+  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    setTheme(next)
+    document.documentElement.dataset.theme = next
+    try {
+      localStorage.setItem('theme', next)
+    } catch {
+      // localStorage может быть недоступен (приватный режим) — тема просто не сохранится
+    }
+  }
+
   const visibleCars = brand ? cars.filter((car) => car.brand === brand) : cars
 
   return (
     <>
       <header className="header">
         <span className="logo">АвтоСалон</span>
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
+        >
+          {theme === 'dark' ? '☀️' : '🌙'}
+        </button>
       </header>
       <main className="container">
         <h1 className="title">Автомобили в наличии</h1>

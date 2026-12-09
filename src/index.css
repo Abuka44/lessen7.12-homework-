@@ -6,9 +6,23 @@
   --border: #e2e5ea;
   --accent: #1f6feb;
   --accent-text: #fff;
+  --media-bg: #e9ecf1;
+  color-scheme: light;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
+}
+
+:root[data-theme='dark'] {
+  --bg: #0f1115;
+  --surface: #1a1d24;
+  --text: #e8eaee;
+  --muted: #98a0ae;
+  --border: #2a2f39;
+  --accent: #4c8dff;
+  --accent-text: #0b0d12;
+  --media-bg: #232834;
+  color-scheme: dark;
 }
 
 * {
@@ -26,6 +40,7 @@ body {
   z-index: 1;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   height: 56px;
   padding: 0 16px;
   background: var(--surface);
@@ -35,6 +50,17 @@ body {
 .logo {
   font-weight: 700;
   font-size: 1.15rem;
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  line-height: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
 }
 
 .container {
@@ -103,7 +129,7 @@ body {
 }
 
 .card__bg {
-  fill: #e9ecf1;
+  fill: var(--media-bg);
 }
 
 .card__badge {
